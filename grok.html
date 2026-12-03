@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚄 香港小三新幹線英文文法號 | HK P3 Shinkansen English Grammar</title>
+<style>
+:root {
+  --shinkansen-blue: #0066cc;
+  --shinkansen-red: #e60012;
+  --shinkansen-white: #ffffff;
+  --gold: #ffc107;
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --muted: #5a6a8a;
+  --success: #00c853;
+  --error: #ff5252;
+  --station-active: #0066cc;
+  --soft-blue: #e3f2fd;
+  --soft-red: #ffebee;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  background: linear-gradient(160deg, #e3f2fd 0%, #f8fbff 40%, #fff8e1 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header {
+  text-align: center;
+  padding: 28px 0 16px;
+  position: relative;
+}
+header h1 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #0066cc, #e60012);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+header p { 
+  color: var(--muted); 
+  font-size: 1rem;
+  font-weight: 500;
+}
+header::before {
+  content: "🚄";
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 8px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Route Map */
+.route-section {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 24px 16px;
+  margin: 20px 0;
+  box-shadow: 0 10px 40px rgba(0,102,204,0.15);
+  overflow-x: auto;
+  border: 3px solid #e3f2fd;
+}
+.route-svg { width: 100%; min-width: 720px; height: 160px; display: block; }
+.station-btn {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.station-btn:hover { transform: scale(1.15); }
+.station-label { font-size: 13px; font-weight: 700; fill: var(--text); }
+.station-sub { font-size: 10px; fill: var(--muted); }
+.star-text { font-weight: bold; font-size: 14px; }
+
+/* Content */
+.station-content {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 28px;
+  margin: 20px 0;
+  box-shadow: 0 10px 40px rgba(0,102,204,0.12);
+  min-height: 400px;
+  border: 3px solid #e3f2fd;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.station-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 4px solid var(--shinkansen-blue);
+  padding-bottom: 14px;
+}
+.station-header h2 { 
+  color: var(--shinkansen-blue); 
+  font-size: 1.6rem; 
+  font-weight: 800;
+}
+.stars { color: var(--gold); font-size: 1.6rem; letter-spacing: 3px; filter: drop-shadow(0 2px 4px rgba(255,193,7,0.4)); }
+
+.rule-box {
+  background: linear-gradient(135deg, #e3f2fd, #f5fbff);
+  border-left: 6px solid var(--shinkansen-blue);
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin: 14px 0;
+  box-shadow: 0 2px 8px rgba(0,102,204,0.08);
+}
+.trap-box {
+  background: linear-gradient(135deg, #fff8e1, #fffde7);
+  border-left: 6px solid #ff9800;
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin: 14px 0;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.08);
+}
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: white;
+}
+th, td { border: 1px solid #e0e0e0; padding: 10px 14px; text-align: left; }
+th { background: linear-gradient(135deg, #0066cc, #005bac); color: white; font-weight: 600; }
+tr:nth-child(even) { background: #f8fbff; }
+tr:hover { background: #e3f2fd; }
+
+.example {
+  background: linear-gradient(90deg, #f5f5f5, #fafafa);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #eee;
+  transition: transform 0.2s;
+}
+.example:hover { transform: translateX(4px); }
+.speak-btn {
+  background: linear-gradient(135deg, #0066cc, #005bac);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,102,204,0.3);
+  transition: all 0.2s;
+}
+.speak-btn:hover { transform: scale(1.1); background: linear-gradient(135deg, #005bac, #004a8a); }
+
+/* Quiz */
+.quiz-area { margin-top: 24px; }
+.question-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+.question-card.correct { border-color: var(--success); background: #e8f5e9; }
+.question-card.wrong { border-color: var(--error); background: #ffebee; }
+.options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.option, .fill-input {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+.option:hover { border-color: var(--shinkansen-blue); background: #f5fbff; transform: translateX(4px); }
+.option.selected { border-color: var(--shinkansen-blue); background: #e3f2fd; font-weight: 600; box-shadow: 0 2px 8px rgba(0,102,204,0.15); }
+.fill-input { width: 100%; font-size: 1rem; }
+.fill-input:focus { outline: none; border-color: var(--shinkansen-blue); box-shadow: 0 0 0 3px rgba(0,102,204,0.15); }
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+.btn {
+  background: linear-gradient(135deg, #0066cc, #005bac);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0,102,204,0.3);
+  transition: all 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,102,204,0.4); }
+.btn.secondary { background: linear-gradient(135deg, #78909c, #607d8b); box-shadow: 0 4px 15px rgba(120,144,156,0.3); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.progress-bar {
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+.progress-fill { 
+  height: 100%; 
+  background: linear-gradient(90deg, #0066cc, #00c853); 
+  transition: width 0.4s ease;
+  border-radius: 10px;
+}
+
+/* Final Challenge */
+.challenge-section {
+  text-align: center;
+  padding: 36px 24px;
+  background: linear-gradient(135deg, #0066cc 0%, #003d73 100%);
+  color: white;
+  border-radius: 24px;
+  margin: 24px 0;
+  box-shadow: 0 10px 40px rgba(0,102,204,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.challenge-section::before {
+  content: "🏁";
+  font-size: 3rem;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  opacity: 0.3;
+}
+.challenge-section h2 { margin-bottom: 12px; font-size: 1.8rem; font-weight: 800; }
+.challenge-section .btn { background: linear-gradient(135deg, #ffc107, #ff9800); color: #1a1a2e; box-shadow: 0 4px 15px rgba(255,193,7,0.4); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.5rem; }
+  .station-content { padding: 18px; }
+  .route-svg { min-width: 640px; }
+  .station-header { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🚄 香港小三新幹線英文文法號</h1>
+    <p>HK P3 Shinkansen English Grammar · 從東京到博多，一站一文法！</p>
+  </header>
+
+  <div class="route-section">
+    <svg class="route-svg" viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Track -->
+      <path d="M 60 70 L 840 70" stroke="#b0bec5" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M 60 70 L 840 70" stroke="#eceff1" stroke-width="4" fill="none" stroke-dasharray="12 8"/>
+      
+      <!-- Stations -->
+      <g class="station-btn" data-station="1" onclick="selectStation(1)">
+        <circle cx="80" cy="70" r="18" fill="#e60012" stroke="white" stroke-width="3"/>
+        <text x="80" y="105" text-anchor="middle" class="station-label">東京</text>
+        <text x="80" y="120" text-anchor="middle" class="station-sub">Tokyo</text>
+        <text x="80" y="38" text-anchor="middle" class="star-text" id="star-1" font-size="14">☆☆☆</text>
+      </g>
+      <g class="station-btn" data-station="2" onclick="selectStation(2)">
+        <circle cx="220" cy="70" r="16" fill="#005bac" stroke="white" stroke-width="3"/>
+        <text x="220" y="105" text-anchor="middle" class="station-label">新橫濱</text>
+        <text x="220" y="120" text-anchor="middle" class="station-sub">Shin-Yokohama</text>
+        <text x="220" y="38" text-anchor="middle" class="star-text" id="star-2" font-size="13">☆☆☆</text>
+      </g>
+      <g class="station-btn" data-station="3" onclick="selectStation(3)">
+        <circle cx="360" cy="70" r="16" fill="#005bac" stroke="white" stroke-width="3"/>
+        <text x="360" y="105" text-anchor="middle" class="station-label">名古屋</text>
+        <text x="360" y="120" text-anchor="middle" class="station-sub">Nagoya</text>
+        <text x="360" y="38" text-anchor="middle" class="star-text" id="star-3" font-size="13">☆☆☆</text>
+      </g>
+      <g class="station-btn" data-station="4" onclick="selectStation(4)">
+        <circle cx="500" cy="70" r="16" fill="#005bac" stroke="white" stroke-width="3"/>
+        <text x="500" y="105" text-anchor="middle" class="station-label">京都</text>
+        <text x="500" y="120" text-anchor="middle" class="station-sub">Kyoto</text>
+        <text x="500" y="38" text-anchor="middle" class="star-text" id="star-4" font-size="13">☆☆☆</text>
+      </g>
+      <g class="station-btn" data-station="5" onclick="selectStation(5)">
+        <circle cx="640" cy="70" r="16" fill="#005bac" stroke="white" stroke-width="3"/>
+        <text x="640" y="105" text-anchor="middle" class="station-label">新大阪</text>
+        <text x="640" y="120" text-anchor="middle" class="station-sub">Shin-Osaka</text>
+        <text x="640" y="38" text-anchor="middle" class="star-text" id="star-5" font-size="13">☆☆☆</text>
+      </g>
+      <g class="station-btn" data-station="6" onclick="selectStation(6)">
+        <circle cx="800" cy="70" r="18" fill="#e60012" stroke="white" stroke-width="3"/>
+        <text x="800" y="105" text-anchor="middle" class="station-label">博多</text>
+        <text x="800" y="120" text-anchor="middle" class="station-sub">Hakata</text>
+        <text x="800" y="38" text-anchor="middle" class="star-text" id="star-6" font-size="14">☆☆☆</text>
+      </g>
+
+      <!-- Train -->
+      <g id="train" transform="translate(40, 35)">
+        <!-- Body -->
+        <rect x="0" y="12" width="56" height="26" rx="8" fill="#e60012"/>
+        <rect x="4" y="16" width="48" height="14" rx="4" fill="#ff5252"/>
+        <!-- Windows -->
+        <rect x="8" y="18" width="14" height="10" rx="2" fill="#bbdefb"/>
+        <rect x="26" y="18" width="14" height="10" rx="2" fill="#bbdefb"/>
+        <!-- Wheels -->
+        <circle cx="14" cy="40" r="6" fill="#333"/>
+        <circle cx="42" cy="40" r="6" fill="#333"/>
+        <circle cx="14" cy="40" r="3" fill="#666"/>
+        <circle cx="42" cy="40" r="3" fill="#666"/>
+        <!-- Nose -->
+        <polygon points="56,18 70,25 56,32" fill="#0066cc"/>
+        <!-- Light -->
+        <circle cx="64" cy="25" r="3" fill="#ffeb3b"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="main-content" class="station-content">
+    <!-- Content will be injected here -->
+    <div style="text-align:center; padding:70px 20px;">
+      <div style="font-size:4rem; margin-bottom:16px;">🚄</div>
+      <h2 style="color:#0066cc; margin-bottom:12px; font-size:1.8rem; font-weight:800;">歡迎搭乘新幹線文法號！</h2>
+      <p style="font-size:1.1rem; color:#5a6a8a; max-width:500px; margin:0 auto;">點擊上方路線圖的車站，開始你的文法旅程吧！<br>完成每個車站的練習可獲得星星 ⭐</p>
+    </div>
+  </div>
+
+  <div class="challenge-section" id="challenge-entry">
+    <h2>🏁 終點大挑戰</h2>
+    <p>完成全部 6 個車站後，挑戰 10 題隨機綜合測驗！</p>
+    <button class="btn" onclick="startFinalChallenge()" style="margin-top:16px;">開始大挑戰</button>
+  </div>
+
+  <footer>
+    專為香港小學三年級設計 · 進度自動儲存於瀏覽器 · 建議使用 Chrome / Edge<br>
+    <button class="btn secondary" style="margin-top:10px; font-size:0.85rem; padding:6px 14px;" onclick="if(confirm('確定要清除所有星星進度嗎？')){localStorage.removeItem('shinkansen-progress'); location.reload();}">清除進度</button>
+  </footer>
+</div>
+
+<script>
+const stations = {
+  1: {
+    name: "東京 Tokyo",
+    en: "Simple Present Tense 簡單現在式",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        用於<strong>習慣、事實、固定時間表</strong>。<br>
+        • I / You / We / They + 原形動詞<br>
+        • He / She / It + 動詞<strong>+s / es</strong><br>
+        例：She <strong>plays</strong> piano every day.　I <strong>play</strong> piano every day.
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. 忘記 He/She/It 加 s（最常扣分！）<br>
+        2. 習慣用 Present Continuous 寫成 is playing（錯！）<br>
+        3. do/does 後面動詞要還原
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>主詞</th><th>動詞形式</th><th>例子</th></tr>
+          <tr><td>I / You / We / They</td><td>原形</td><td>They <strong>like</strong> sushi.</td></tr>
+          <tr><td>He / She / It</td><td>+s / es</td><td>He <strong>likes</strong> sushi.</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "I go to school by MTR every day.",
+      "She drinks milk in the morning.",
+      "The train leaves at 8 o'clock."
+    ],
+    questions: [
+      { q: "My sister ______ (like) ice cream.", type: "fill", answer: "likes", hint: "He/She/It + s" },
+      { q: "They ______ football every Sunday.", type: "mc", options: ["plays", "play", "playing"], answer: 1 },
+      { q: "Does he ______ English?", type: "mc", options: ["speaks", "speak", "speaking"], answer: 1 },
+      { q: "The sun ______ in the east.", type: "mc", options: ["rise", "rises", "rising"], answer: 1 },
+      { q: "We ______ (not / watch) TV on weekdays.", type: "fill", answer: "don't watch", hint: "do not + 原形" },
+      { q: "______ she live in Sha Tin?", type: "mc", options: ["Do", "Does", "Is"], answer: 1 }
+    ]
+  },
+  2: {
+    name: "新橫濱 Shin-Yokohama",
+    en: "Present Continuous Tense 現在進行式",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        用於<strong>現在正在做的事</strong>（now / at the moment）。<br>
+        公式：am / is / are + 動詞<strong>-ing</strong><br>
+        • I → am　• He/She/It → is　• You/We/They → are
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. 忘記加 -ing<br>
+        2. be 動詞用錯（He are → He is）<br>
+        3. 拼寫：run → running（雙寫）、make → making（去 e）
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>主詞</th><th>be 動詞</th><th>例子</th></tr>
+          <tr><td>I</td><td>am</td><td>I <strong>am reading</strong> now.</td></tr>
+          <tr><td>He / She / It</td><td>is</td><td>She <strong>is eating</strong>.</td></tr>
+          <tr><td>You / We / They</td><td>are</td><td>They <strong>are playing</strong>.</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "Look! The Shinkansen is coming.",
+      "I am doing my homework now.",
+      "They are not sleeping at the moment."
+    ],
+    questions: [
+      { q: "She ______ (watch) TV now.", type: "fill", answer: "is watching", hint: "is + watching" },
+      { q: "I ______ eating lunch.", type: "mc", options: ["am", "is", "are"], answer: 0 },
+      { q: "The children ______ in the park.", type: "mc", options: ["is playing", "are playing", "playing"], answer: 1 },
+      { q: "______ he running?", type: "mc", options: ["Does", "Is", "Are"], answer: 1 },
+      { q: "We ______ (not / sleep) now.", type: "fill", answer: "are not sleeping", hint: "are not + -ing" },
+      { q: "Look! It ______ (rain).", type: "fill", answer: "is raining", hint: "is + raining" }
+    ]
+  },
+  3: {
+    name: "名古屋 Nagoya",
+    en: "Simple Past Tense 簡單過去式",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        用於<strong>已經完成的動作</strong>（yesterday, last week, ago）。<br>
+        • 規則動詞 + <strong>ed</strong>（play → played）<br>
+        • 不規則動詞要背（go → went, eat → ate, see → saw）
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. 忘記不規則動詞變化<br>
+        2. 否定用 didn't + 原形（不是 didn't went）<br>
+        3. 規則動詞拼寫：stop → stopped（雙寫）
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>原形</th><th>過去式</th><th>中文</th></tr>
+          <tr><td>go</td><td>went</td><td>去</td></tr>
+          <tr><td>eat</td><td>ate</td><td>吃</td></tr>
+          <tr><td>see</td><td>saw</td><td>看見</td></tr>
+          <tr><td>buy</td><td>bought</td><td>買</td></tr>
+          <tr><td>have</td><td>had</td><td>有</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "I went to Tokyo last summer.",
+      "She ate sushi yesterday.",
+      "We didn't play football last week."
+    ],
+    questions: [
+      { q: "I ______ (go) to school yesterday.", type: "fill", answer: "went", hint: "go → went" },
+      { q: "She ______ a cake last night.", type: "mc", options: ["make", "made", "making"], answer: 1 },
+      { q: "Did you ______ the movie?", type: "mc", options: ["saw", "see", "seen"], answer: 1 },
+      { q: "They ______ (not / come) yesterday.", type: "fill", answer: "didn't come", hint: "didn't + 原形" },
+      { q: "He ______ his homework last night.", type: "mc", options: ["do", "did", "does"], answer: 1 },
+      { q: "We ______ (see) a panda at the zoo.", type: "fill", answer: "saw", hint: "see → saw" }
+    ]
+  },
+  4: {
+    name: "京都 Kyoto",
+    en: "Prepositions of Time & Place 時間與方位介詞",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        <strong>時間：</strong> in（月、年、早上）、on（日子、日期）、at（時間點、night）<br>
+        <strong>地方：</strong> in（房間、城市）、on（表面）、at（小地點、home/school）
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. at night（不是 in night）<br>
+        2. on Monday（不是 in Monday）<br>
+        3. at home / at school（不是 in home）
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>介詞</th><th>時間</th><th>地方</th></tr>
+          <tr><td>in</td><td>in the morning, in June</td><td>in the room, in Hong Kong</td></tr>
+          <tr><td>on</td><td>on Monday, on 1st May</td><td>on the table, on the floor</td></tr>
+          <tr><td>at</td><td>at 7 o'clock, at night</td><td>at home, at school, at the station</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "I get up at 7 o'clock in the morning.",
+      "The book is on the desk.",
+      "We have PE on Friday."
+    ],
+    questions: [
+      { q: "I go to school ______ 8 o'clock.", type: "mc", options: ["in", "on", "at"], answer: 2 },
+      { q: "We have English ______ Monday.", type: "mc", options: ["in", "on", "at"], answer: 1 },
+      { q: "The cat is ______ the box.", type: "mc", options: ["in", "on", "at"], answer: 0 },
+      { q: "She sleeps ______ night.", type: "fill", answer: "at", hint: "at night" },
+      { q: "My birthday is ______ December.", type: "mc", options: ["in", "on", "at"], answer: 0 },
+      { q: "Put the cup ______ the table.", type: "mc", options: ["in", "on", "at"], answer: 1 }
+    ]
+  },
+  5: {
+    name: "新大阪 Shin-Osaka",
+    en: "Pronouns & Possessives 代名詞與所有格",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        主詞代名詞：I, you, he, she, it, we, they<br>
+        受詞代名詞：me, you, him, her, it, us, them<br>
+        所有格形容詞：my, your, his, her, its, our, their（後接名詞）<br>
+        所有格代名詞：mine, yours, his, hers, ours, theirs（不接名詞）
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. 主詞 vs 受詞：He likes <strong>me</strong>（不是 I）<br>
+        2. its vs it's（its = 它的，it's = it is）<br>
+        3. their vs there vs they're
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>主詞</th><th>受詞</th><th>所有格形容詞</th><th>所有格代名詞</th></tr>
+          <tr><td>I</td><td>me</td><td>my</td><td>mine</td></tr>
+          <tr><td>he</td><td>him</td><td>his</td><td>his</td></tr>
+          <tr><td>she</td><td>her</td><td>her</td><td>hers</td></tr>
+          <tr><td>they</td><td>them</td><td>their</td><td>theirs</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "This is my book. It is mine.",
+      "She gave the gift to him.",
+      "Their train is faster than ours."
+    ],
+    questions: [
+      { q: "This is ______ book. (I)", type: "fill", answer: "my", hint: "所有格形容詞" },
+      { q: "The bag is ______. (she)", type: "mc", options: ["her", "hers", "she"], answer: 1 },
+      { q: "Can you help ______?", type: "mc", options: ["I", "me", "my"], answer: 1 },
+      { q: "______ is a good student. (he)", type: "mc", options: ["Him", "He", "His"], answer: 1 },
+      { q: "This pencil is ______. (I)", type: "fill", answer: "mine", hint: "不接名詞用 mine" },
+      { q: "I like ______ cat. (they)", type: "mc", options: ["their", "theirs", "them"], answer: 0 }
+    ]
+  },
+  6: {
+    name: "博多 Hakata",
+    en: "Quantifiers & Modals 量詞與情態動詞",
+    stars: 0,
+    rules: `
+      <div class="rule-box">
+        <strong>📌 核心規則</strong><br>
+        <strong>量詞：</strong> some（肯定）、any（疑問/否定）、much（不可數）、many（可數）、a few（可數）、a little（不可數）<br>
+        <strong>情態動詞：</strong> can（能夠）、must（必須）、should（應該）+ 原形動詞
+      </div>
+      <div class="trap-box">
+        <strong>⚠️ 小三常見陷阱</strong><br>
+        1. much / many 用錯（water → much，apples → many）<br>
+        2. some vs any<br>
+        3. 情態動詞後面不能加 s 或 to
+      </div>
+    `,
+    table: `
+      <div class="table-wrap">
+        <table>
+          <tr><th>詞</th><th>用法</th><th>例子</th></tr>
+          <tr><td>some / any</td><td>some 肯定, any 問/否</td><td>I have some. Do you have any?</td></tr>
+          <tr><td>much / many</td><td>much 不可數, many 可數</td><td>much water, many books</td></tr>
+          <tr><td>can / must / should</td><td>+ 原形</td><td>You must wear a mask.</td></tr>
+        </table>
+      </div>
+    `,
+    examples: [
+      "There are many people on the train.",
+      "You must buy a ticket.",
+      "Can I have some water?"
+    ],
+    questions: [
+      { q: "How ______ water do you need?", type: "mc", options: ["many", "much", "some"], answer: 1 },
+      { q: "There aren't ______ apples left.", type: "mc", options: ["some", "any", "much"], answer: 1 },
+      { q: "You ______ run in the station.", type: "mc", options: ["must not", "musts not", "must not to"], answer: 0 },
+      { q: "I have ______ friends in Japan.", type: "mc", options: ["much", "many", "a little"], answer: 1 },
+      { q: "______ I open the window?", type: "mc", options: ["Must", "Can", "Shoulds"], answer: 1 },
+      { q: "There is ______ milk in the fridge.", type: "fill", answer: "some", hint: "肯定句用 some" }
+    ]
+  }
+};
+
+let currentStation = null;
+let quizState = { index: 0, answers: [], score: 0 };
+
+function updateMapStars() {
+  Object.keys(stations).forEach(k => {
+    const el = document.getElementById("star-" + k);
+    if (el) {
+      const s = stations[k].stars;
+      el.textContent = "⭐".repeat(s) + "☆".repeat(3 - s);
+      el.setAttribute("fill", s > 0 ? "#ffd700" : "#ccc");
+    }
+  });
+}
+
+function loadProgress() {
+  const saved = localStorage.getItem("shinkansen-progress");
+  if (saved) {
+    const data = JSON.parse(saved);
+    Object.keys(data).forEach(k => {
+      if (stations[k]) stations[k].stars = data[k];
+    });
+  }
+  updateMapStars();
+}
+
+function saveProgress() {
+  const data = {};
+  Object.keys(stations).forEach(k => data[k] = stations[k].stars);
+  localStorage.setItem("shinkansen-progress", JSON.stringify(data));
+  updateMapStars();
+}
+
+function moveTrain(stationNum) {
+  const positions = [40, 180, 320, 460, 600, 760];
+  const train = document.getElementById("train");
+  train.style.transition = "transform 1.2s ease-in-out";
+  train.setAttribute("transform", `translate(${positions[stationNum-1]}, 40)`);
+}
+
+function selectStation(num) {
+  currentStation = num;
+  moveTrain(num);
+  renderStation(num);
+  // Highlight active station
+  document.querySelectorAll(".station-btn circle").forEach((c, i) => {
+    c.setAttribute("stroke", i+1 === num ? "#ffd700" : "white");
+    c.setAttribute("stroke-width", i+1 === num ? "5" : "3");
+  });
+}
+
+function renderStation(num) {
+  const s = stations[num];
+  const stars = "⭐".repeat(s.stars) + "☆".repeat(3 - s.stars);
+  const html = `
+    <div class="station-header">
+      <div>
+        <h2>ST-0${num} ${s.name}</h2>
+        <div style="color:#5a6a8a; font-size:1rem;">${s.en}</div>
+      </div>
+      <div class="stars">${stars}</div>
+    </div>
+    ${s.rules}
+    ${s.table}
+    <h3 style="margin:16px 0 8px; color:#005bac;">🔊 例句朗讀</h3>
+    ${s.examples.map(ex => `
+      <div class="example">
+        <span>${ex}</span>
+        <button class="speak-btn" onclick="speak('${ex.replace(/'/g, "\\'")}')">🔊</button>
+      </div>
+    `).join("")}
+    <div class="quiz-area">
+      <h3 style="margin:20px 0 8px; color:#005bac;">✏️ 車站闖關練習（6題）</h3>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress" style="width:0%"></div></div>
+      <div id="quiz-container"></div>
+      <div class="quiz-nav">
+        <button class="btn secondary" onclick="prevQ()" id="prev-btn" disabled>上一題</button>
+        <span id="q-counter">1 / 6</span>
+        <button class="btn" onclick="nextQ()" id="next-btn">下一題</button>
+      </div>
+      <div id="quiz-result" style="margin-top:16px; text-align:center; font-weight:bold;"></div>
+    </div>
+  `;
+  document.getElementById("main-content").innerHTML = html;
+  quizState = { index: 0, answers: Array(6).fill(null), score: 0 };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const s = stations[currentStation];
+  const q = s.questions[quizState.index];
+  const container = document.getElementById("quiz-container");
+  let optionsHtml = "";
+  if (q.type === "mc") {
+    optionsHtml = q.options.map((opt, i) => `
+      <div class="option ${quizState.answers[quizState.index] === i ? 'selected' : ''}" 
+           onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${opt}</div>
+    `).join("");
+  } else {
+    const val = quizState.answers[quizState.index] || "";
+    optionsHtml = `<input class="fill-input" type="text" placeholder="輸入答案..." value="${val}" 
+      oninput="quizState.answers[quizState.index]=this.value" onchange="checkFill()">`;
+  }
+  container.innerHTML = `
+    <div class="question-card" id="q-card">
+      <strong>Q${quizState.index+1}.</strong> ${q.q}
+      <div class="options">${optionsHtml}</div>
+      ${q.hint ? `<div style="margin-top:8px; font-size:0.85rem; color:#78909c;">💡 ${q.hint}</div>` : ""}
+    </div>
+  `;
+  document.getElementById("q-counter").textContent = `${quizState.index+1} / 6`;
+  document.getElementById("prev-btn").disabled = quizState.index === 0;
+  document.getElementById("next-btn").textContent = quizState.index === 5 ? "完成" : "下一題";
+  document.getElementById("quiz-progress").style.width = `${((quizState.index)/6)*100}%`;
+}
+
+function selectOption(i) {
+  quizState.answers[quizState.index] = i;
+  renderQuestion();
+}
+
+function checkFill() {
+  // just store, check on submit
+}
+
+function nextQ() {
+  if (quizState.index < 5) {
+    quizState.index++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQ() {
+  if (quizState.index > 0) {
+    quizState.index--;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  const s = stations[currentStation];
+  let correct = 0;
+  s.questions.forEach((q, i) => {
+    const ans = quizState.answers[i];
+    let isCorrect = false;
+    if (q.type === "mc") isCorrect = ans === q.answer;
+    else isCorrect = ans && ans.toLowerCase().trim() === q.answer.toLowerCase();
+    if (isCorrect) correct++;
+  });
+  const score = Math.round((correct / 6) * 100);
+  let stars = 0;
+  if (score >= 90) stars = 3;
+  else if (score >= 70) stars = 2;
+  else if (score >= 50) stars = 1;
+  if (stars > s.stars) {
+    s.stars = stars;
+    saveProgress();
+  }
+  document.getElementById("quiz-result").innerHTML = `
+    <div style="font-size:1.3rem; color:#005bac;">
+      得分：${correct}/6　獲得 ${stars} 顆星！<br>
+      ${"⭐".repeat(stars)}${"☆".repeat(3-stars)}
+    </div>
+    <button class="btn" style="margin-top:12px;" onclick="renderStation(${currentStation})">再練一次</button>
+  `;
+  document.getElementById("quiz-progress").style.width = "100%";
+  // Update stars in header
+  document.querySelector(".stars").textContent = "⭐".repeat(s.stars) + "☆".repeat(3 - s.stars);
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function startFinalChallenge() {
+  // Collect all questions
+  let all = [];
+  Object.values(stations).forEach(s => all.push(...s.questions));
+  // Shuffle and take 10
+  all = all.sort(() => Math.random() - 0.5).slice(0, 10);
+  // Simple challenge UI
+  let html = `<div class="station-header"><h2>🏁 終點大挑戰</h2></div>
+    <p style="margin-bottom:16px;">10 題隨機綜合測驗，加油！</p>
+    <div id="challenge-questions"></div>
+    <button class="btn" onclick="submitChallenge()" style="margin-top:16px;">提交答案</button>
+    <div id="challenge-result" style="margin-top:20px; text-align:center; font-size:1.2rem;"></div>`;
+  document.getElementById("main-content").innerHTML = html;
+  const container = document.getElementById("challenge-questions");
+  all.forEach((q, i) => {
+    let opts = "";
+    if (q.type === "mc") {
+      opts = q.options.map((o, j) => `<label style="display:block; margin:4px 0;"><input type="radio" name="c${i}" value="${j}"> ${o}</label>`).join("");
+    } else {
+      opts = `<input type="text" id="c${i}" placeholder="輸入答案" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">`;
+    }
+    container.innerHTML += `<div class="question-card" style="margin-bottom:12px;"><strong>${i+1}.</strong> ${q.q}<div style="margin-top:8px;">${opts}</div></div>`;
+  });
+  window._challengeQs = all;
+}
+
+function submitChallenge() {
+  const qs = window._challengeQs;
+  let correct = 0;
+  qs.forEach((q, i) => {
+    let userAns;
+    if (q.type === "mc") {
+      const sel = document.querySelector(`input[name="c${i}"]:checked`);
+      userAns = sel ? parseInt(sel.value) : -1;
+      if (userAns === q.answer) correct++;
+    } else {
+      userAns = document.getElementById(`c${i}`).value.trim().toLowerCase();
+      if (userAns === q.answer.toLowerCase()) correct++;
+    }
+  });
+  const score = Math.round((correct/10)*100);
+  document.getElementById("challenge-result").innerHTML = `
+    <strong style="color:#ffd700; font-size:1.5rem;">得分：${correct}/10 (${score}%)</strong><br>
+    ${score >= 80 ? "🎉 恭喜完成新幹線文法旅程！" : "再接再厲，可以回去複習各站！"}
+  `;
+}
+
+// Init
+loadProgress();
+</script>
+</body>
+</html>
