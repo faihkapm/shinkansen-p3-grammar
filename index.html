@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>新幹線小三英文文法特快車 | HK P3 English Grammar Shinkansen</title>
+  <meta name="description" content="香港小學三年級（P3）英文文法互動遊戲！搭上日本新幹線，闖過 6 大日本車站，輕鬆掌握 Tenses、Prepositions、Nouns 同句型，WhatsApp 一撳即玩！" />
+  <!-- Open Graph for WhatsApp Link Preview -->
+  <meta property="og:title" content="🚄 新幹線小三英文文法特快車 | HK P3 English Grammar" />
+  <meta property="og:description" content="香港小三英文文法互動闖關！6 大日本新幹線車站、54 題精選文法、語音發音、車站紀念印章，WhatsApp 一撳即玩！" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0B3D91" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <style>
+    :root {
+      --sky-top: #d9f0ff;
+      --sky-mid: #f2f9ff;
+      --cream: #fffdf8;
+      --card: #ffffff;
+      --navy: #0b3d91;
+      --navy-deep: #072863;
+      --hayabusa: #009b8d;
+      --hayabusa-dark: #00776c;
+      --komachi: #e63946;
+      --komachi-dark: #c12734;
+      --yellow: #ffb703;
+      --yellow-dark: #d99100;
+      --jr-green: #009944;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --track: #475569;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 10px 28px rgba(11, 61, 145, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-btn: 0 4px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 38%, #fef9ef 100%);
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fff;
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(11, 61, 145, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), #1e60c8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(11, 61, 145, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Scenic Shinkansen Banner */
+    .scenic-stage {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(180deg, #8fd3fe 0%, #c8ebff 58%, #e8f8e6 58%, #b9e4b4 100%);
+      border: 3px solid #fff;
+      box-shadow: var(--shadow-card);
+      height: 132px;
+    }
+
+    .scenic-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .train-runner {
+      position: absolute;
+      bottom: 24px;
+      left: 6%;
+      width: 138px;
+      height: 46px;
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.22));
+      will-change: left, transform;
+    }
+
+    .train-runner.zooming {
+      animation: trainBounce 0.45s ease-in-out infinite;
+    }
+
+    @keyframes trainBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .stage-overlay-label {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--jr-green);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .jr-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--jr-green);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1.5px solid #fff;
+    }
+
+    .nav-tab {
+      padding: 9px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab .tab-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .nav-tab.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(11, 61, 145, 0.22);
+    }
+
+    .badge-count {
+      background: var(--komachi);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+
+    /* Cards & Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Express Challenge Hero CTA */
+    .express-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1754b5 60%, var(--hayabusa) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(11, 61, 145, 0.22);
+    }
+
+    .express-banner h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .express-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--navy-deep);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--yellow-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--yellow-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--navy-deep);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      width: 100%;
+    }
+
+    .btn-navy:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--navy-deep);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #169c49;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #169c49;
+    }
+
+    /* Station Route List */
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .station-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      width: 100%;
+    }
+
+    .station-card:hover {
+      border-color: var(--hayabusa);
+    }
+
+    .station-card:active {
+      transform: scale(0.985);
+    }
+
+    .station-card.completed {
+      border-color: #86efac;
+      background: linear-gradient(90deg, #ffffff 78%, #f0fdf4 100%);
+    }
+
+    .station-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    .station-num span {
+      font-size: 16px;
+    }
+
+    .station-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .station-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .station-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .station-jp {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jr-green);
+      background: #ecfdf5;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .station-topic {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .station-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .station-stars {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .stars-row {
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .go-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Quiz View */
+    .jr-signboard {
+      background: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(11, 61, 145, 0.10);
+    }
+
+    .jr-sign-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 8px;
+      gap: 8px;
+    }
+
+    .jr-sign-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .jr-sign-progress {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .jr-stripe {
+      height: 8px;
+      background: linear-gradient(90deg, var(--jr-green) 0%, var(--jr-green) 65%, var(--yellow) 65%, var(--yellow) 100%);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 14px 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--hayabusa), var(--navy));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-type-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--hayabusa-dark);
+      background: #e6fffa;
+      border: 1px solid #99f6e4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1.5px solid #bfdbfe;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .speak-btn:active {
+      transform: scale(0.95);
+    }
+
+    .question-prompt {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      word-break: break-word;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 74px;
+      padding: 0 10px;
+      margin: 0 3px;
+      border-bottom: 3.5px solid var(--navy);
+      color: var(--navy);
+      text-align: center;
+      background: #eff6ff;
+      border-radius: 8px 8px 2px 2px;
+    }
+
+    .question-zh {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    /* Choice Buttons */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .options-grid.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      box-shadow: 0 3px 0 var(--ok-border);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok-border);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      box-shadow: 0 3px 0 var(--err-border);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--err-border);
+      color: #fff;
+    }
+
+    /* Sentence Builder (Train Carriages) */
+    .builder-track {
+      min-height: 62px;
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .builder-placeholder {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .carriage-chip {
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 3px 0 #93c5fd;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .carriage-chip.in-track {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--navy-deep);
+    }
+
+    .carriage-chip.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .builder-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid transparent;
+      display: none;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback-head {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-ans {
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .feedback-tip {
+      font-size: 13.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Result Summary */
+    .result-hero {
+      text-align: center;
+      padding: 18px 14px;
+    }
+
+    .result-stamp-big {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 4px dashed var(--komachi);
+      background: #fff5f5;
+      color: var(--komachi);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      transform: rotate(-7deg);
+      box-shadow: 0 8px 20px rgba(230, 57, 70, 0.16);
+    }
+
+    .result-stamp-big .emoji {
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .result-stamp-big .lbl {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .score-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .score-pill {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .score-pill .val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .score-pill .key {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Stamps & Trains Depot */
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .eki-stamp {
+      border-radius: 16px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      padding: 12px 8px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .eki-stamp.unlocked {
+      border-color: var(--komachi);
+      background: #fff7f7;
+    }
+
+    .eki-stamp .circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      background: #e2e8f0;
+      filter: grayscale(1);
+      opacity: 0.45;
+    }
+
+    .eki-stamp.unlocked .circle {
+      background: #ffe4e6;
+      border: 2.5px solid var(--komachi);
+      filter: none;
+      opacity: 1;
+    }
+
+    .eki-stamp .name {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .eki-stamp .sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .train-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .train-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .train-card.selected {
+      border-color: var(--navy);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(11, 61, 145, 0.14);
+    }
+
+    .train-card .t-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .train-card .t-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .train-card .t-btn {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .train-card.locked .t-btn {
+      background: var(--yellow);
+      color: var(--navy-deep);
+    }
+
+    .train-card.selected .t-btn {
+      background: var(--jr-green);
+      color: #fff;
+    }
+
+    /* Mistakes Garage */
+    .mistake-item {
+      border: 1.5px solid #fecaca;
+      background: #fffafa;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mistake-q {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .mistake-a {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ok-text);
+      margin-bottom: 4px;
+    }
+
+    .mistake-tip {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+    }
+
+    .empty-state .big {
+      font-size: 40px;
+      margin-bottom: 6px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 4px 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">JR</div>
+        <div class="brand-text">
+          <h1>新幹線小三英文文法特快車</h1>
+          <p>HK Primary 3 English Grammar</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat-chip" title="金幣">🪙 <span id="coinCount">0</span></div>
+        <div class="stat-chip" title="總星數">⭐ <span id="starCount">0</span></div>
+        <button class="icon-btn" id="soundToggle" aria-label="開關音效" title="開關音效">🔊</button>
+      </div>
+    </header>
+
+    <!-- Animated Japanese Shinkansen Stage -->
+    <section class="scenic-stage" aria-label="新幹線列車進度風景">
+      <svg class="scenic-svg" viewBox="0 0 560 132" preserveAspectRatio="xMidYMid slice">
+        <!-- Sun -->
+        <circle cx="485" cy="30" r="18" fill="#FFE066" opacity="0.95" />
+        <!-- Clouds -->
+        <g fill="#FFFFFF" opacity="0.88">
+          <ellipse cx="95" cy="28" rx="26" ry="10" />
+          <ellipse cx="112" cy="24" rx="18" ry="9" />
+          <ellipse cx="320" cy="24" rx="28" ry="9" />
+          <ellipse cx="340" cy="21" rx="18" ry="8" />
+        </g>
+        <!-- Mount Fuji -->
+        <polygon points="210,82 285,18 360,82" fill="#5B86B8" />
+        <polygon points="262,38 285,18 308,38 298,42 291,36 285,43 278,36 271,42" fill="#FFFFFF" />
+        <!-- Distant Hills -->
+        <path d="M0,82 Q70,56 150,82 T340,82 T560,82 L560,132 L0,132 Z" fill="#8CD790" />
+        <!-- Sakura Trees -->
+        <g>
+          <rect x="44" y="64" width="6" height="18" fill="#7C5338" />
+          <circle cx="47" cy="58" r="13" fill="#FFB3C6" />
+          <circle cx="38" cy="63" r="9" fill="#FFC8D6" />
+          <circle cx="56" cy="63" r="9" fill="#FF9EB5" />
+
+          <rect x="424" y="66" width="6" height="16" fill="#7C5338" />
+          <circle cx="427" cy="60" r="12" fill="#FFB3C6" />
+          <circle cx="436" cy="65" r="8" fill="#FFC8D6" />
+        </g>
+        <!-- Red Torii Gate -->
+        <g transform="translate(500, 52)">
+          <rect x="4" y="10" width="4" height="20" fill="#D62828" />
+          <rect x="24" y="10" width="4" height="20" fill="#D62828" />
+          <rect x="0" y="6" width="32" height="4.5" rx="2" fill="#D62828" />
+          <rect x="3" y="13" width="26" height="3" fill="#D62828" />
+        </g>
+        <!-- Viaduct / Railway Track -->
+        <rect x="0" y="96" width="560" height="36" fill="#CBD5E1" />
+        <rect x="0" y="94" width="560" height="5" fill="#475569" />
+        <line x1="0" y1="103" x2="560" y2="103" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 10" />
+        <!-- Viaduct Arches -->
+        <g fill="#94A3B8" opacity="0.45">
+          <rect x="20" y="110" width="46" height="22" rx="10" />
+          <rect x="92" y="110" width="46" height="22" rx="10" />
+          <rect x="164" y="110" width="46" height="22" rx="10" />
+          <rect x="236" y="110" width="46" height="22" rx="10" />
+          <rect x="308" y="110" width="46" height="22" rx="10" />
+          <rect x="380" y="110" width="46" height="22" rx="10" />
+          <rect x="452" y="110" width="46" height="22" rx="10" />
+        </g>
+      </svg>
+
+      <div class="stage-overlay-label">
+        <span class="jr-dot"></span>
+        <span id="stageStatusText">準備由東京出發！</span>
+      </div>
+
+      <!-- Cartoon Shinkansen SVG -->
+      <div class="train-runner" id="trainRunner" aria-hidden="true"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="mainNav" aria-label="主選單">
+      <button class="nav-tab active" data-tab="map">
+        <span class="tab-ico">🗺️</span>
+        <span>車站路線</span>
+      </button>
+      <button class="nav-tab" data-tab="stamps">
+        <span class="tab-ico">💮</span>
+        <span>印章護照</span>
+      </button>
+      <button class="nav-tab" data-tab="depot">
+        <span class="tab-ico">🚄</span>
+        <span>列車車庫</span>
+      </button>
+      <button class="nav-tab" data-tab="mistakes">
+        <span class="tab-ico">🔧</span>
+        <span>錯題車庫 <span class="badge-count" id="mistakeBadge" style="display:none;">0</span></span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: Station Map -->
+    <main id="view-map" class="view active">
+      <div class="express-banner">
+        <div>
+          <h2>⚡ 新幹線綜合特快挑戰</h2>
+          <p>隨機抽選 10 題 P3 必考文法，測試你嘅極速列車等級！</p>
+        </div>
+        <button class="btn-primary" id="startExpressBtn">出發！</button>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>🚉 小三英文文法 6 大車站</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;" id="overallProgressText">0 / 6 站完成</span>
+        </h2>
+        <div class="station-list" id="stationList"></div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: Quiz -->
+    <section id="view-quiz" class="view">
+      <div class="jr-signboard">
+        <div class="jr-sign-top">
+          <button class="btn-ghost" id="exitQuizBtn" style="padding:6px 10px;font-size:12.5px;">← 返回路線</button>
+          <div class="jr-sign-title" id="quizStationTitle">東京站</div>
+          <div class="jr-sign-progress" id="quizCounter">1 / 8</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="jr-stripe"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="question-meta">
+          <span class="q-type-tag" id="qTypeTag">選擇題</span>
+          <button class="speak-btn" id="speakBtn" type="button">🔊 讀出英文</button>
+        </div>
+
+        <div class="question-prompt" id="questionPrompt"></div>
+        <p class="question-zh" id="questionZh"></p>
+
+        <!-- Multiple choice / Fill blank options -->
+        <div id="choicesArea" class="options-grid"></div>
+
+        <!-- Sentence Builder area -->
+        <div id="builderArea" style="display:none;">
+          <div class="builder-track" id="builderTrack">
+            <span class="builder-placeholder">👇 順序撳下面嘅車卡組合成完整句子！</span>
+          </div>
+          <div class="word-bank" id="wordBank"></div>
+          <div class="builder-actions">
+            <button class="btn-ghost" id="clearBuilderBtn" type="button">🔄 重設</button>
+            <button class="btn-navy" id="checkBuilderBtn" type="button" style="flex:1;">✅ 檢查車卡句子</button>
+          </div>
+        </div>
+
+        <!-- Instant Bilingual Feedback -->
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-head" id="feedbackHead"></div>
+          <div class="feedback-ans" id="feedbackAns"></div>
+          <div class="feedback-tip" id="feedbackTip"></div>
+          <button class="btn-navy" id="nextQuestionBtn" type="button">下一題 ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Result -->
+    <section id="view-result" class="view">
+      <div class="card result-hero">
+        <div class="result-stamp-big" id="resultStamp">
+          <span class="emoji" id="resultStampEmoji">🗼</span>
+          <span class="lbl" id="resultStampLbl">TOKYO</span>
+        </div>
+        <h2 style="margin:0 0 6px;color:var(--navy);font-size:21px;font-weight:900;" id="resultTitle">順利抵達車站！</h2>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;font-weight:600;" id="resultSubtitle"></p>
+
+        <div class="score-pills">
+          <div class="score-pill">
+            <div class="val" id="resAccuracy">100%</div>
+            <div class="key">準確率</div>
+          </div>
+          <div class="score-pill">
+            <div class="val" id="resStars">⭐⭐⭐</div>
+            <div class="key">獲得星星</div>
+          </div>
+          <div class="score-pill">
+            <div class="val" id="resCoins">+80</div>
+            <div class="key">金幣獎勵</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a class="btn-whatsapp" id="whatsappShareBtn" href="#" target="_blank" rel="noopener">
+            💬 分享成績到 WhatsApp
+          </a>
+          <button class="btn-navy" id="replayStationBtn" type="button">🔁 再玩一次</button>
+          <button class="btn-ghost" id="backToMapBtn" type="button" style="width:100%;padding:12px;">🗺️ 返回車站路線圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Eki-Stamp Passport -->
+    <section id="view-stamps" class="view">
+      <div class="card">
+        <h2 class="section-title">
+          <span>💮 日本車站紀念印章護照 (Eki-Stamps)</span>
+        </h2>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5;">
+          每完成一個新幹線車站（答對 60% 或以上），就可以蓋上專屬日本紀念印章！集齊 6 個印章成為「小三英文文法車長」！
+        </p>
+        <div class="stamp-grid" id="stampGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Train Depot -->
+    <section id="view-depot" class="view">
+      <div class="card">
+        <h2 class="section-title">
+          <span>🚄 新幹線列車車庫</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">用金幣解鎖你最愛嘅列車！</span>
+        </h2>
+        <div class="train-grid" id="trainGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: Mistakes Garage -->
+    <section id="view-mistakes" class="view">
+      <div class="card">
+        <h2 class="section-title">
+          <span>🔧 錯題維修車庫</span>
+          <button class="btn-primary" id="practiceMistakesBtn" style="padding:7px 12px;font-size:12px;display:none;">即刻重溫錯題</button>
+        </h2>
+        <div id="mistakesList"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      🚄 香港小學三年級（P3）英文文法溫習專用・自動儲存進度・支援 WhatsApp 一撳即玩
+    </footer>
+  </div>
+
+  <script>
+    /* ==========================================================
+       1. SHINKANSEN TRAINS & INLINE CARTOON SVGS
+    ========================================================== */
+    const TRAINS = [
+      {
+        id: 'hayabusa',
+        name: 'E5 隼號 (Hayabusa)',
+        sub: '東北新幹線・翡翠綠極速列車',
+        cost: 0,
+        body: '#009B8D',
+        stripe: '#E94F8A',
+        lower: '#F8FAFC',
+        nose: '#00776C'
+      },
+      {
+        id: 'n700s',
+        name: 'N700S 希望號 (Nozomi)',
+        sub: '東海道新幹線・經典白藍列車',
+        cost: 100,
+        body: '#FFFFFF',
+        stripe: '#0B3D91',
+        lower: '#E2E8F0',
+        nose: '#0B3D91'
+      },
+      {
+        id: 'komachi',
+        name: 'E6 小町號 (Komachi)',
+        sub: '秋田新幹線・鮮紅閃電列車',
+        cost: 180,
+        body: '#E63946',
+        stripe: '#1E293B',
+        lower: '#F8FAFC',
+        nose: '#C12734'
+      },
+      {
+        id: 'dr_yellow',
+        name: '923 黃色醫生號',
+        sub: '傳說幸運檢測列車・見到會好運！',
+        cost: 280,
+        body: '#FFB703',
+        stripe: '#0B3D91',
+        lower: '#FFF3C4',
+        nose: '#E09F00'
+      }
+    ];
+
+    function renderTrainSVG(train) {
+      return `
+        <svg viewBox="0 0 160 54" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Speed lines -->
+          <line x1="2" y1="16" x2="14" y2="16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <line x1="0" y1="26" x2="10" y2="26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Wheels -->
+          <circle cx="34" cy="44" r="5" fill="#334155"/>
+          <circle cx="52" cy="44" r="5" fill="#334155"/>
+          <circle cx="102" cy="44" r="5" fill="#334155"/>
+          <circle cx="120" cy="44" r="5" fill="#334155"/>
+          <!-- Main Aerodynamic Body -->
+          <path d="M16,12 L116,12 C136,12 152,24 156,36 C157,40 153,42 146,42 L18,42 C14,42 12,39 12,35 L12,17 C12,14 14,12 16,12 Z"
+                fill="${train.body}" stroke="#1E293B" stroke-width="2"/>
+          <!-- Lower skirt -->
+          <path d="M13,34 L154,34 C155,39 152,42 146,42 L18,42 C14,42 13,39 13,34 Z"
+                fill="${train.lower}" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Racing Stripe -->
+          <path d="M13,30 L149,30 L152,34 L13,34 Z" fill="${train.stripe}"/>
+          <!-- Passenger Windows -->
+          <rect x="24" y="18" width="16" height="9" rx="3" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="46" y="18" width="16" height="9" rx="3" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="68" y="18" width="16" height="9" rx="3" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="90" y="18" width="16" height="9" rx="3" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Cockpit Windshield -->
+          <path d="M114,16 L126,16 C134,17 139,22 141,26 L114,26 Z" fill="#1E293B"/>
+          <path d="M116,18 L125,18 C131,19 134,21 136,24 L116,24 Z" fill="#93C5FD"/>
+          <!-- Cute Kawaii Eyes & Smile on Nose -->
+          <circle cx="137" cy="29" r="1.8" fill="#1E293B"/>
+          <circle cx="144" cy="29" r="1.8" fill="#1E293B"/>
+          <path d="M138,33 Q141,36 144,33" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Headlight -->
+          <ellipse cx="151" cy="36" rx="3" ry="2" fill="#FEF08A" stroke="#1E293B" stroke-width="1"/>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================
+       2. HK PRIMARY 3 ENGLISH GRAMMAR CURRICULUM (6 STATIONS, 54 QUESTIONS)
+    ========================================================== */
+    const STATIONS = [
+      {
+        id: 'tokyo',
+        num: '01',
+        name: '東京站 Tokyo',
+        jp: '東京',
+        emoji: '🗼',
+        color: '#009B8D',
+        topic: 'Simple Present Tense 一般現在式',
+        sub: '習慣動作、he/she/it 加 -s/-es/-ies、do/does',
+        questions: [
+          {
+            id: 't1', type: 'mcq',
+            prompt: 'Amy ___ her teeth every morning.',
+            zh: 'Amy 每日朝早都會刷牙。',
+            options: ['brush', 'brushes', 'brushing', 'brushed'],
+            answer: 'brushes',
+            speak: 'Amy brushes her teeth every morning.',
+            tip: '見到 "every morning"（習慣）要用 Simple Present Tense。主語 Amy 係第三身單數 (She)，動詞 brush 以 sh 結尾，要加 -es 變 brushes！'
+          },
+          {
+            id: 't2', type: 'mcq',
+            prompt: 'My father ___ to work by MTR every day.',
+            zh: '我爸爸每日搭港鐵返工。',
+            options: ['go', 'going', 'goes', 'went'],
+            answer: 'goes',
+            speak: 'My father goes to work by MTR every day.',
+            tip: '"My father" 係 He（第三身單數），go 以 o 結尾，一般現在式要加 -es 變 goes。'
+          },
+          {
+            id: 't3', type: 'mcq',
+            prompt: '___ your brother like playing football?',
+            zh: '你哥哥鍾唔鍾意踢足球？',
+            options: ['Do', 'Does', 'Is', 'Are'],
+            answer: 'Does',
+            speak: 'Does your brother like playing football?',
+            tip: '問句入面已經有普通動詞 like，而主語 "your brother" 係單數 (He)，所以助動詞要用 Does！'
+          },
+          {
+            id: 't4', type: 'mcq',
+            prompt: 'Ken does not ___ coffee. He likes milk.',
+            zh: 'Ken 唔飲咖啡，佢鍾意飲牛奶。',
+            options: ['drinks', 'drinking', 'drink', 'drank'],
+            answer: 'drink',
+            speak: 'Ken does not drink coffee. He likes milk.',
+            tip: '超重要口訣：does / does not 後面嘅動詞要「還原原形」，所以用 drink，唔使再加 s！'
+          },
+          {
+            id: 't5', type: 'mcq',
+            prompt: 'Tom and Jerry ___ cartoons on Sundays.',
+            zh: 'Tom 同 Jerry 逢星期日都會睇卡通片。',
+            options: ['watch', 'watches', 'watching', 'watched'],
+            answer: 'watch',
+            speak: 'Tom and Jerry watch cartoons on Sundays.',
+            tip: '"Tom and Jerry" 係兩個人（They，眾數），所以動詞保持原形 watch！'
+          },
+          {
+            id: 't6', type: 'mcq',
+            prompt: 'The baby always ___ when she is hungry.',
+            zh: '個 BB 肚餓嘅時候總係會喊。',
+            options: ['cry', 'crys', 'cries', 'crying'],
+            answer: 'cries',
+            speak: 'The baby always cries when she is hungry.',
+            tip: '動詞 cry 係「子音 + y」結尾，第三身單數要改 y 為 ies，變成 cries！'
+          },
+          {
+            id: 't7', type: 'mcq',
+            prompt: 'I ___ go to bed late. I sleep at 9:30 p.m.',
+            zh: '我從來唔會夜瞓，我九點半就瞓覺。',
+            options: ['always', 'never', 'usually', 'often'],
+            answer: 'never',
+            speak: 'I never go to bed late. I sleep at 9:30 p.m.',
+            tip: '後面話九點半就瞓覺，即係「從來唔會」夜瞓，所以揀頻度副詞 never（從不）。'
+          },
+          {
+            id: 't8', type: 'mcq',
+            prompt: 'She ___ her homework after dinner.',
+            zh: '佢食完晚飯之後會做功課。',
+            options: ['do', 'does', 'doing', 'did'],
+            answer: 'does',
+            speak: 'She does her homework after dinner.',
+            tip: '主語係 She，習慣做功課係 "does her homework"。'
+          },
+          {
+            id: 't9', type: 'builder',
+            prompt: '組句：佢每日都搭巴士返學。',
+            zh: '將車卡順序排成正確嘅 Simple Present 句子',
+            words: ['goes', 'He', 'to', 'by bus.', 'school'],
+            answer: 'He goes to school by bus.',
+            speak: 'He goes to school by bus.',
+            tip: '英文句式順序：主語 (He) + 動詞 (goes) + 地點 (to school) + 交通方式 (by bus.)。'
+          }
+        ]
+      },
+      {
+        id: 'yokohama',
+        num: '02',
+        name: '橫濱站 Yokohama',
+        jp: '横浜',
+        emoji: '🎡',
+        color: '#2563EB',
+        topic: 'Present Continuous Tense 現在進行式',
+        sub: 'am/is/are + V-ing、Look!/Listen!/now',
+        questions: [
+          {
+            id: 'y1', type: 'mcq',
+            prompt: 'Look! The Shinkansen train ___ very fast now.',
+            zh: '睇吓！架新幹線列車而家行得好快。',
+            options: ['move', 'moves', 'is moving', 'moved'],
+            answer: 'is moving',
+            speak: 'Look! The Shinkansen train is moving very fast now.',
+            tip: '見到 "Look!" 同 "now" 代表動作正在發生！move 結尾有不發音嘅 e，要先去 e 再加 -ing 變 is moving。'
+          },
+          {
+            id: 'y2', type: 'mcq',
+            prompt: 'Listen! The birds ___ in the tree.',
+            zh: '聽吓！啲雀仔喺樹上面唱緊歌。',
+            options: ['sing', 'is singing', 'are singing', 'sings'],
+            answer: 'are singing',
+            speak: 'Listen! The birds are singing in the tree.',
+            tip: '"The birds" 係眾數 (They)，所以 be 動詞要用 are，配 singing 變 are singing！'
+          },
+          {
+            id: 'y3', type: 'mcq',
+            prompt: 'Peter is ___ in the swimming pool now.',
+            zh: 'Peter 而家喺泳池游緊水。',
+            options: ['swim', 'swiming', 'swimming', 'swims'],
+            answer: 'swimming',
+            speak: 'Peter is swimming in the swimming pool now.',
+            tip: '小三必考串字：swim 係「短母音 + 單子音」結尾，加 -ing 要重複尾字 m，變 swimming！'
+          },
+          {
+            id: 'y4', type: 'mcq',
+            prompt: 'I ___ a letter to my grandma at the moment.',
+            zh: '我呢一刻寫緊信畀我嫲嫲。',
+            options: ['am writing', 'is writing', 'are writing', 'write'],
+            answer: 'am writing',
+            speak: 'I am writing a letter to my grandma at the moment.',
+            tip: '主語 I 配 am；"at the moment"（此刻）要用現在進行式；write 去 e 加 ing 變 writing。'
+          },
+          {
+            id: 'y5', type: 'mcq',
+            prompt: 'Look at the boys! They are ___ in the playground.',
+            zh: '睇吓班男仔！佢哋喺操場跑緊步。',
+            options: ['run', 'runing', 'running', 'runs'],
+            answer: 'running',
+            speak: 'Look at the boys! They are running in the playground.',
+            tip: 'run 加 -ing 要雙寫 n，變成 running！'
+          },
+          {
+            id: 'y6', type: 'mcq',
+            prompt: 'What ___ your mother doing in the kitchen?',
+            zh: '你媽媽喺廚房做緊咩呀？',
+            options: ['am', 'is', 'are', 'does'],
+            answer: 'is',
+            speak: 'What is your mother doing in the kitchen?',
+            tip: '後面有 doing，"your mother" 係單數 (She)，所以要用 is！'
+          },
+          {
+            id: 'y7', type: 'mcq',
+            prompt: 'Be quiet! The students ___ a test.',
+            zh: '靜啲！同學仔做緊測驗。',
+            options: ['have', 'having', 'is having', 'are having'],
+            answer: 'are having',
+            speak: 'Be quiet! The students are having a test.',
+            tip: '"Be quiet!" 暗示而家發生緊；students 係眾數，所以用 are having（have 去 e 加 ing）。'
+          },
+          {
+            id: 'y8', type: 'mcq',
+            prompt: 'The cat is ___ on the sofa.',
+            zh: '隻貓咪坐緊喺梳化上面。',
+            options: ['sit', 'siting', 'sitting', 'sits'],
+            answer: 'sitting',
+            speak: 'The cat is sitting on the sofa.',
+            tip: 'sit 加 -ing 要雙寫 t，變成 sitting！'
+          },
+          {
+            id: 'y9', type: 'builder',
+            prompt: '組句：佢哋而家睇緊書。',
+            zh: '將車卡順序排成現在進行式句子',
+            words: ['reading', 'They', 'now.', 'are', 'books'],
+            answer: 'They are reading books now.',
+            speak: 'They are reading books now.',
+            tip: '結構：主語 (They) + be動詞 (are) + V-ing (reading) + 受詞 (books) + 時間 (now.)。'
+          }
+        ]
+      },
+      {
+        id: 'fuji',
+        num: '03',
+        name: '富士山站 Mt. Fuji',
+        jp: '富士山',
+        emoji: '🗻',
+        color: '#E63946',
+        topic: 'Simple Past Tense 一般過去式',
+        sub: 'yesterday/last week、不規則動詞、did/didn\'t',
+        questions: [
+          {
+            id: 'f1', type: 'mcq',
+            prompt: 'We ___ to Ocean Park last Sunday.',
+            zh: '我哋上星期日去咗海洋公園。',
+            options: ['go', 'goes', 'went', 'going'],
+            answer: 'went',
+            speak: 'We went to Ocean Park last Sunday.',
+            tip: '見到 "last Sunday" 要用過去式！go 係不規則動詞，過去式係 went。'
+          },
+          {
+            id: 'f2', type: 'mcq',
+            prompt: 'Ben ___ two bowls of ramen yesterday.',
+            zh: 'Ben 尋日食咗兩碗拉麵。',
+            options: ['eat', 'eats', 'ate', 'eated'],
+            answer: 'ate',
+            speak: 'Ben ate two bowls of ramen yesterday.',
+            tip: 'eat 係不規則動詞，過去式係 ate（千祈唔好寫 eated 呀！）。'
+          },
+          {
+            id: 'f3', type: 'mcq',
+            prompt: 'Did you ___ your grandparents last week?',
+            zh: '你上星期有冇探望公公婆婆？',
+            options: ['visit', 'visited', 'visiting', 'visits'],
+            answer: 'visit',
+            speak: 'Did you visit your grandparents last week?',
+            tip: '超重要口訣：Did / didn\'t 已經代表過去式，後面嘅動詞一定要還原原形 visit！'
+          },
+          {
+            id: 'f4', type: 'mcq',
+            prompt: 'Sally did not ___ her umbrella yesterday.',
+            zh: 'Sally 尋日冇帶雨傘。',
+            options: ['brought', 'brings', 'bring', 'bringing'],
+            answer: 'bring',
+            speak: 'Sally did not bring her umbrella yesterday.',
+            tip: 'did not 後面要配原形動詞 bring！'
+          },
+          {
+            id: 'f5', type: 'mcq',
+            prompt: 'I ___ very happy at the birthday party last night.',
+            zh: '我尋晚喺生日派對好開心。',
+            options: ['am', 'is', 'was', 'were'],
+            answer: 'was',
+            speak: 'I was very happy at the birthday party last night.',
+            tip: '"last night" 係過去時間，I 嘅過去式 be 動詞係 was！'
+          },
+          {
+            id: 'f6', type: 'mcq',
+            prompt: 'Mum ___ a toy Shinkansen for me two days ago.',
+            zh: '媽媽兩日前買咗架玩具新幹線畀我。',
+            options: ['buy', 'buys', 'bought', 'buyed'],
+            answer: 'bought',
+            speak: 'Mum bought a toy Shinkansen for me two days ago.',
+            tip: '"two days ago" 用過去式，buy 嘅過去式係 bought。'
+          },
+          {
+            id: 'f7', type: 'mcq',
+            prompt: 'They ___ a cute panda at the zoo yesterday.',
+            zh: '佢哋尋日喺動物園見到一隻可愛熊貓。',
+            options: ['see', 'saw', 'seen', 'sees'],
+            answer: 'saw',
+            speak: 'They saw a cute panda at the zoo yesterday.',
+            tip: 'see（看見）嘅不規則過去式係 saw。'
+          },
+          {
+            id: 'f8', type: 'mcq',
+            prompt: 'The children ___ excited on the train yesterday.',
+            zh: '小朋友尋日喺火車上面好興奮。',
+            options: ['was', 'were', 'are', 'is'],
+            answer: 'were',
+            speak: 'The children were excited on the train yesterday.',
+            tip: '"The children" 係眾數 (They)，所以過去式 be 動詞要用 were！'
+          },
+          {
+            id: 'f9', type: 'builder',
+            prompt: '組句：我尋日食咗一個蘋果。',
+            zh: '將車卡排成正確嘅過去式句子',
+            words: ['an apple', 'I', 'yesterday.', 'ate'],
+            answer: 'I ate an apple yesterday.',
+            speak: 'I ate an apple yesterday.',
+            tip: '主語 (I) + 過去式動詞 (ate) + 受詞 (an apple) + 時間 (yesterday.)。'
+          }
+        ]
+      },
+      {
+        id: 'nagoya',
+        num: '04',
+        name: '名古屋站 Nagoya',
+        jp: '名古屋',
+        emoji: '🏯',
+        color: '#D97706',
+        topic: 'Prepositions 介詞大挑戰',
+        sub: 'in / on / at (時間與地點)、by / on foot',
+        questions: [
+          {
+            id: 'n1', type: 'mcq',
+            prompt: 'Our English lesson starts ___ 8:30 a.m.',
+            zh: '我哋嘅英文堂朝早八點半開始。',
+            options: ['in', 'on', 'at', 'to'],
+            answer: 'at',
+            speak: 'Our English lesson starts at 8:30 a.m.',
+            tip: '精準嘅「幾點幾分」前面一定要用 at！（例如：at 8:30, at noon, at night）'
+          },
+          {
+            id: 'n2', type: 'mcq',
+            prompt: 'We have P.E. lessons ___ Tuesdays.',
+            zh: '我哋逢星期二都有體育堂。',
+            options: ['in', 'on', 'at', 'by'],
+            answer: 'on',
+            speak: 'We have P.E. lessons on Tuesdays.',
+            tip: '星期幾（Monday, Tuesday...）同埋日子（on 1st May）前面都係用 on！'
+          },
+          {
+            id: 'n3', type: 'mcq',
+            prompt: 'It is very hot ___ summer in Hong Kong.',
+            zh: '香港嘅夏天好熱。',
+            options: ['in', 'on', 'at', 'for'],
+            answer: 'in',
+            speak: 'It is very hot in summer in Hong Kong.',
+            tip: '季節（in summer）、月份（in July）、年份（in 2026）呢啲較長嘅時間都係用 in！'
+          },
+          {
+            id: 'n4', type: 'mcq',
+            prompt: 'Leo walks to school. He goes to school ___ foot.',
+            zh: 'Leo 行路返學。',
+            options: ['by', 'in', 'on', 'at'],
+            answer: 'on',
+            speak: 'He goes to school on foot.',
+            tip: '交通工具用 by（by bus, by MTR），但唯獨「行路」係固定配搭 on foot！'
+          },
+          {
+            id: 'n5', type: 'mcq',
+            prompt: 'The train station is ___ the library and the park.',
+            zh: '火車站喺圖書館同公園中間。',
+            options: ['between', 'in', 'under', 'on'],
+            answer: 'between',
+            speak: 'The train station is between the library and the park.',
+            tip: '見到 "A and B" 兩個地點，表示「喺兩者中間」要用 between！'
+          },
+          {
+            id: 'n6', type: 'mcq',
+            prompt: 'My birthday is ___ 15th October.',
+            zh: '我嘅生日係十月十五日。',
+            options: ['in', 'on', 'at', 'of'],
+            answer: 'on',
+            speak: 'My birthday is on 15th October.',
+            tip: '只係講月份用 in October，但一講埋「幾號」（15th October）就要改用 on！'
+          },
+          {
+            id: 'n7', type: 'mcq',
+            prompt: 'We can see many stars ___ night.',
+            zh: '我哋夜晚可以見到好多星星。',
+            options: ['in', 'on', 'at', 'by'],
+            answer: 'at',
+            speak: 'We can see many stars at night.',
+            tip: '記住特別配搭：in the morning / in the afternoon / in the evening，但係「夜晚」用 at night！'
+          },
+          {
+            id: 'n8', type: 'mcq',
+            prompt: 'The bakery is next ___ the supermarket.',
+            zh: '麵包店喺超級市場隔離。',
+            options: ['at', 'in', 'on', 'to'],
+            answer: 'to',
+            speak: 'The bakery is next to the supermarket.',
+            tip: '「喺隔離」係固定片語 next to！'
+          },
+          {
+            id: 'n9', type: 'builder',
+            prompt: '組句：隻貓喺張枱下面。',
+            zh: '排列正確嘅方位介詞句子',
+            words: ['is', 'The cat', 'the table.', 'under'],
+            answer: 'The cat is under the table.',
+            speak: 'The cat is under the table.',
+            tip: '方位句型：物件 (The cat) + is + 介詞 (under) + 地點 (the table.)。'
+          }
+        ]
+      },
+      {
+        id: 'kyoto',
+        num: '05',
+        name: '京都站 Kyoto',
+        jp: '京都',
+        emoji: '⛩️',
+        color: '#9333EA',
+        topic: 'Nouns & Quantifiers 名詞與量詞',
+        sub: 'some/any、How many/much、a bottle/bowl of',
+        questions: [
+          {
+            id: 'k1', type: 'mcq',
+            prompt: 'Is there ___ orange juice in the fridge?',
+            zh: '雪櫃入面有冇橙汁？',
+            options: ['some', 'any', 'a', 'many'],
+            answer: 'any',
+            speak: 'Is there any orange juice in the fridge?',
+            tip: '問句同否定句 (not) 通常用 any！肯定句先用 some。'
+          },
+          {
+            id: 'k2', type: 'mcq',
+            prompt: 'How ___ apples are there in the basket?',
+            zh: '個籃入面有幾多個蘋果？',
+            options: ['much', 'many', 'some', 'any'],
+            answer: 'many',
+            speak: 'How many apples are there in the basket?',
+            tip: 'apples 係可數名詞（有 s），問數量要用 How many！'
+          },
+          {
+            id: 'k3', type: 'mcq',
+            prompt: 'How ___ water do you drink every day?',
+            zh: '你每日飲幾多水？',
+            options: ['many', 'much', 'a', 'an'],
+            answer: 'much',
+            speak: 'How much water do you drink every day?',
+            tip: 'water（水）係不可數名詞，問份量要用 How much！'
+          },
+          {
+            id: 'k4', type: 'mcq',
+            prompt: 'May I have a ___ of pizza, please?',
+            zh: '唔該可唔可以畀一塊薄餅我？',
+            options: ['bottle', 'bowl', 'slice', 'cup'],
+            answer: 'slice',
+            speak: 'May I have a slice of pizza, please?',
+            tip: '一塊薄餅 / 麵包係 a slice of pizza / bread！'
+          },
+          {
+            id: 'k5', type: 'mcq',
+            prompt: 'There ___ some bread on the plate.',
+            zh: '隻碟上面有啲麵包。',
+            options: ['is', 'are', 'am', 'were'],
+            answer: 'is',
+            speak: 'There is some bread on the plate.',
+            tip: 'bread（麵包）係不可數名詞，當單數處理，所以用 There is！'
+          },
+          {
+            id: 'k6', type: 'mcq',
+            prompt: 'I bought a ___ of milk from the convenience store.',
+            zh: '我喺便利店買咗一盒牛奶。',
+            options: ['carton', 'bar', 'loaf', 'pair'],
+            answer: 'carton',
+            speak: 'I bought a carton of milk from the convenience store.',
+            tip: '盒裝牛奶 / 紙包飲品係 a carton of milk！'
+          },
+          {
+            id: 'k7', type: 'mcq',
+            prompt: 'There are three ___ in the classroom.',
+            zh: '課室入面有三個小朋友。',
+            options: ['child', 'childs', 'children', 'childrens'],
+            answer: 'children',
+            speak: 'There are three children in the classroom.',
+            tip: 'child 係不規則眾數，變 children（千祈唔好加 s 變 childrens）。'
+          },
+          {
+            id: 'k8', type: 'mcq',
+            prompt: 'Dad would like a ___ of noodles for lunch.',
+            zh: '爸爸午餐想食一碗麵。',
+            options: ['bowl', 'can', 'packet', 'tin'],
+            answer: 'bowl',
+            speak: 'Dad would like a bowl of noodles for lunch.',
+            tip: '一碗麵 / 一碗飯係 a bowl of noodles / rice！'
+          },
+          {
+            id: 'k9', type: 'builder',
+            prompt: '組句：枱上面有啲蘋果。',
+            zh: '排列正確嘅 There are 句子',
+            words: ['some apples', 'There', 'on the table.', 'are'],
+            answer: 'There are some apples on the table.',
+            speak: 'There are some apples on the table.',
+            tip: 'apples 係眾數可數名詞，所以用 There are + some apples + 地點。'
+          }
+        ]
+      },
+      {
+        id: 'osaka',
+        num: '06',
+        name: '大阪站 Osaka',
+        jp: '大阪',
+        emoji: '🐙',
+        color: '#0B3D91',
+        topic: 'Pronouns, Modals & Connectives 綜合文法',
+        sub: '代名詞、must/can、and/but/because、Wh-問句',
+        questions: [
+          {
+            id: 'o1', type: 'mcq',
+            prompt: 'You ___ run on the train platform. It is dangerous!',
+            zh: '你唔可以喺火車月台奔跑，好危險！',
+            options: ['must', 'must not', 'can', 'are'],
+            answer: 'must not',
+            speak: 'You must not run on the train platform. It is dangerous!',
+            tip: '表示「絕對唔准 / 禁止」嘅規則，要用 must not (mustn\'t)！'
+          },
+          {
+            id: 'o2', type: 'mcq',
+            prompt: 'I like sushi, ___ I do not like spicy food.',
+            zh: '我鍾意食壽司，但我唔鍾意食辣嘢。',
+            options: ['and', 'but', 'because', 'so'],
+            answer: 'but',
+            speak: 'I like sushi, but I do not like spicy food.',
+            tip: '前後意思相反（鍾意 vs 唔鍾意），連接詞要用 but（但是）！'
+          },
+          {
+            id: 'o3', type: 'mcq',
+            prompt: 'Emily is happy ___ she got full marks in the test.',
+            zh: 'Emily 好開心，因為佢測驗攞咗滿分。',
+            options: ['but', 'or', 'because', 'so'],
+            answer: 'because',
+            speak: 'Emily is happy because she got full marks in the test.',
+            tip: '後面解釋「原因」（攞滿分），所以用 because（因為）！'
+          },
+          {
+            id: 'o4', type: 'mcq',
+            prompt: 'This is my brother. I often play chess with ___.',
+            zh: '呢個係我細佬，我成日同佢捉棋。',
+            options: ['he', 'his', 'him', 'they'],
+            answer: 'him',
+            speak: 'This is my brother. I often play chess with him.',
+            tip: '介詞 with 後面要用受格代名詞 (Object Pronoun)，he 嘅受格係 him！'
+          },
+          {
+            id: 'o5', type: 'mcq',
+            prompt: '___ do you go to the library? — Twice a week.',
+            zh: '你隔幾耐去一次圖書館？—— 一星期兩次。',
+            options: ['How many', 'How much', 'How often', 'How old'],
+            answer: 'How often',
+            speak: 'How often do you go to the library? Twice a week.',
+            tip: '答覆係 "Twice a week"（次數/頻率），所以問句一定要用 How often！'
+          },
+          {
+            id: 'o6', type: 'mcq',
+            prompt: 'We ___ keep quiet in the library.',
+            zh: '我哋喺圖書館必須保持安靜。',
+            options: ['must', 'must not', 'cannot', 'did'],
+            answer: 'must',
+            speak: 'We must keep quiet in the library.',
+            tip: '圖書館規則係「必須」安靜，所以用 must！'
+          },
+          {
+            id: 'o7', type: 'mcq',
+            prompt: 'Jenny has a new puppy. ___ fur is white and soft.',
+            zh: 'Jenny 養咗隻新狗仔，佢啲毛又白又軟。',
+            options: ['It', 'Its', 'She', 'Her'],
+            answer: 'Its',
+            speak: 'Jenny has a new puppy. Its fur is white and soft.',
+            tip: '講動物嘅毛（佢嘅），所有格係 Its（留意：冇撇號！It\'s 係 It is 嘅縮寫）。'
+          },
+          {
+            id: 'o8', type: 'mcq',
+            prompt: 'It was raining heavily, ___ we stayed at home.',
+            zh: '當時落好大雨，所以我哋留喺屋企。',
+            options: ['because', 'but', 'or', 'so'],
+            answer: 'so',
+            speak: 'It was raining heavily, so we stayed at home.',
+            tip: '前面係原因（落大雨），後面係結果（留喺屋企），要用 so（所以）！'
+          },
+          {
+            id: 'o9', type: 'builder',
+            prompt: '組句：我哋必須喺巴士站排隊。',
+            zh: '排列正確嘅 must 句子',
+            words: ['queue up', 'We', 'at the bus stop.', 'must'],
+            answer: 'We must queue up at the bus stop.',
+            speak: 'We must queue up at the bus stop.',
+            tip: '結構：主語 (We) + 情態動詞 (must) + 原形動詞 (queue up) + 地點 (at the bus stop.)。'
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================
+       3. STATE & PERSISTENCE (localStorage)
+    ========================================================== */
+    const STORAGE_KEY = 'shinkansen_hk_p3_grammar_v1';
+    const defaultState = {
+      coins: 0,
+      soundOn: true,
+      selectedTrain: 'hayabusa',
+      unlockedTrains: ['hayabusa'],
+      stationStars: {},     // { tokyo: 3, ... }
+      stamps: [],           // ['tokyo', ...]
+      mistakes: []          // [questionId, ...]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* Quiz runtime session */
+    let session = {
+      mode: 'station', // 'station' | 'express' | 'mistakes'
+      station: null,
+      questions: [],
+      index: 0,
+      correctCount: 0,
+      answered: false,
+      builderPicked: []
+    };
+
+    /* ==========================================================
+       4. WEB AUDIO SYNTHESIZER (JR CHIMES & SFX) + SPEECH TTS
+    ========================================================== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.12) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function sfxCorrect() {
+      // Bright JR Shinkansen departure chime motif
+      playTone(523.25, 0.00, 0.16, 'triangle', 0.14); // C5
+      playTone(659.25, 0.11, 0.16, 'triangle', 0.14); // E5
+      playTone(783.99, 0.22, 0.28, 'triangle', 0.15); // G5
+    }
+
+    function sfxWrong() {
+      playTone(260, 0.00, 0.18, 'sawtooth', 0.07);
+      playTone(210, 0.14, 0.24, 'sawtooth', 0.07);
+    }
+
+    function sfxVictory() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => playTone(f, i * 0.1, 0.32, 'triangle', 0.14));
+    }
+
+    function speakEnglish(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const pref = voices.find(v => /en-GB|en_GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (pref) utter.voice = pref;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* ==========================================================
+       5. CONFETTI CELEBRATION
+    ========================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#009B8D', '#0B3D91', '#FFB703', '#E63946', '#25D366', '#FF8FAB'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 5,
+        dx: (Math.random() - 0.5) * 4,
+        dy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * 360,
+        drot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.dx;
+          p.y += p.dy;
+          p.rot += p.drot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ==========================================================
+       6. UI RENDERING
+    ========================================================== */
+    const $ = (id) => document.getElementById(id);
+
+    function getAllQuestions() {
+      return STATIONS.flatMap(st => st.questions.map(q => ({ ...q, stationName: st.name })));
+    }
+
+    function updateHeaderAndStage() {
+      const totalStars = Object.values(state.stationStars).reduce((a, b) => a + b, 0);
+      $('coinCount').textContent = state.coins;
+      $('starCount').textContent = totalStars;
+      $('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+
+      const mBadge = $('mistakeBadge');
+      if (state.mistakes.length > 0) {
+        mBadge.style.display = 'inline-block';
+        mBadge.textContent = state.mistakes.length;
+      } else {
+        mBadge.style.display = 'none';
+      }
+
+      // Render active train on scenic stage
+      const activeTrain = TRAINS.find(t => t.id === state.selectedTrain) || TRAINS[0];
+      $('trainRunner').innerHTML = renderTrainSVG(activeTrain);
+    }
+
+    function setTrainPosition(percent, label, zooming = false) {
+      const clamped = Math.max(4, Math.min(72, percent));
+      const runner = $('trainRunner');
+      runner.style.left = clamped + '%';
+      runner.classList.toggle('zooming', zooming);
+      if (label) $('stageStatusText').textContent = label;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $('mainNav').style.display = 'grid';
+      const target = $('view-' + tabName);
+      if (target) target.classList.add('active');
+
+      if (tabName === 'map') {
+        renderStationList();
+        const done = state.stamps.length;
+        const pct = 6 + (done / STATIONS.length) * 62;
+        setTrainPosition(pct, done === STATIONS.length ? '🎉 恭喜！已走遍全部 6 大車站！' : `已收集 ${done} / ${STATIONS.length} 個車站印章`, false);
+      } else if (tabName === 'stamps') {
+        renderStamps();
+      } else if (tabName === 'depot') {
+        renderDepot();
+      } else if (tabName === 'mistakes') {
+        renderMistakes();
+      }
+    }
+
+    function renderStationList() {
+      const container = $('stationList');
+      $('overallProgressText').textContent = `${state.stamps.length} / ${STATIONS.length} 站完成`;
+
+      container.innerHTML = STATIONS.map(st => {
+        const stars = state.stationStars[st.id] || 0;
+        const done = state.stamps.includes(st.id);
+        const starsStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+        return `
+          <button class="station-card ${done ? 'completed' : ''}" data-station="${st.id}">
+            <div class="station-num" style="background:${st.color};">
+              ${st.emoji}
+              <span>${st.num}</span>
+            </div>
+            <div class="station-info">
+              <div class="station-top">
+                <span class="station-name">${st.name}</span>
+                <span class="station-jp">${st.jp}</span>
+              </div>
+              <div class="station-topic">${st.topic}</div>
+              <div class="station-sub">${st.sub}</div>
+            </div>
+            <div class="station-stars">
+              <div class="stars-row">${starsStr}</div>
+              <span class="go-pill">${done ? '再挑戰' : '出發 ➜'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.station-card').forEach(btn => {
+        btn.addEventListener('click', () => startStationQuiz(btn.dataset.station));
+      });
+    }
+
+    function renderStamps() {
+      $('stampGrid').innerHTML = STATIONS.map(st => {
+        const unlocked = state.stamps.includes(st.id);
+        return `
+          <div class="eki-stamp ${unlocked ? 'unlocked' : ''}">
+            <div class="circle">${st.emoji}</div>
+            <div class="name">${st.jp}站</div>
+            <div class="sub">${unlocked ? '已蓋章 ✓' : '未解鎖'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDepot() {
+      const grid = $('trainGrid');
+      grid.innerHTML = TRAINS.map(tr => {
+        const unlocked = state.unlockedTrains.includes(tr.id);
+        const selected = state.selectedTrain === tr.id;
+        let btnText = selected ? '✓ 使用中' : (unlocked ? '揀選列車' : `🪙 ${tr.cost} 解鎖`);
+        return `
+          <div class="train-card ${selected ? 'selected' : ''} ${!unlocked ? 'locked' : ''}">
+            <div style="width:120px;height:42px;">${renderTrainSVG(tr)}</div>
+            <div class="t-name">${tr.name}</div>
+            <div class="t-sub">${tr.sub}</div>
+            <button class="t-btn" data-train="${tr.id}">${btnText}</button>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.t-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.train;
+          const tr = TRAINS.find(t => t.id === id);
+          if (!tr) return;
+          if (state.unlockedTrains.includes(id)) {
+            state.selectedTrain = id;
+            saveState();
+            updateHeaderAndStage();
+            renderDepot();
+            sfxCorrect();
+          } else if (state.coins >= tr.cost) {
+            state.coins -= tr.cost;
+            state.unlockedTrains.push(id);
+            state.selectedTrain = id;
+            saveState();
+            updateHeaderAndStage();
+            renderDepot();
+            sfxVictory();
+            launchConfetti();
+          } else {
+            sfxWrong();
+            alert(`金幣未夠呀！仲差 ${tr.cost - state.coins} 個金幣，去車站答題儲多啲金幣啦！`);
+          }
+        });
+      });
+    }
+
+    function renderMistakes() {
+      const list = $('mistakesList');
+      const practiceBtn = $('practiceMistakesBtn');
+      const allQ = getAllQuestions();
+      const items = state.mistakes.map(id => allQ.find(q => q.id === id)).filter(Boolean);
+
+      if (items.length === 0) {
+        practiceBtn.style.display = 'none';
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="big">✨🚄</div>
+            <div style="font-weight:800;color:var(--navy);margin-bottom:4px;">太棒喇！目前冇錯題需要維修！</div>
+            <div style="font-size:12.5px;">答錯嘅題目會自動記錄喺呢度，方便隨時重溫。</div>
+          </div>
+        `;
+        return;
+      }
+
+      practiceBtn.style.display = 'inline-block';
+      list.innerHTML = items.map(q => `
+        <div class="mistake-item">
+          <div class="mistake-q">${q.prompt.replace('___', '_____')}</div>
+          <div class="mistake-a">✅ 正確答案：${q.answer}</div>
+          <div class="mistake-tip">💡 ${q.tip}</div>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================
+       7. QUIZ ENGINE
+    ========================================================== */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startStationQuiz(stationId) {
+      const st = STATIONS.find(s => s.id === stationId);
+      if (!st) return;
+      session = {
+        mode: 'station',
+        station: st,
+        questions: shuffle(st.questions),
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        builderPicked: []
+      };
+      openQuizView();
+    }
+
+    function startExpressChallenge() {
+      const all = shuffle(getAllQuestions()).slice(0, 10);
+      session = {
+        mode: 'express',
+        station: { id: 'express', name: '⚡ 綜合特快挑戰', jp: '特快', emoji: '⚡' },
+        questions: all,
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        builderPicked: []
+      };
+      openQuizView();
+    }
+
+    function startMistakesQuiz() {
+      const all = getAllQuestions();
+      const qs = state.mistakes.map(id => all.find(q => q.id === id)).filter(Boolean);
+      if (qs.length === 0) return;
+      session = {
+        mode: 'mistakes',
+        station: { id: 'mistakes', name: '🔧 錯題維修特快', jp: '維修', emoji: '🔧' },
+        questions: shuffle(qs),
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        builderPicked: []
+      };
+      openQuizView();
+    }
+
+    function openQuizView() {
+      $('mainNav').style.display = 'none';
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $('view-quiz').classList.add('active');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      session.answered = false;
+      session.builderPicked = [];
+
+      $('quizStationTitle').textContent = session.station.name;
+      $('quizCounter').textContent = `${session.index + 1} / ${total}`;
+      const pct = (session.index / total) * 100;
+      $('quizProgressFill').style.width = pct + '%';
+
+      setTrainPosition(6 + (session.index / total) * 62, `行駛中：${session.station.name} (${session.index + 1}/${total})`, true);
+
+      $('feedbackBox').className = 'feedback-box';
+      $('questionZh').textContent = q.zh;
+      $('speakBtn').onclick = () => speakEnglish(q.speak || q.prompt.replace('___', q.answer));
+
+      if (q.type === 'mcq') {
+        $('qTypeTag').textContent = '🎫 車站選擇題';
+        $('questionPrompt').innerHTML = q.prompt.replace('___', '<span class="blank-slot" id="blankSlot">?</span>');
+        $('choicesArea').style.display = 'grid';
+        $('builderArea').style.display = 'none';
+
+        const shuffledOpts = shuffle(q.options);
+        const letters = ['A', 'B', 'C', 'D'];
+        $('choicesArea').className = shuffledOpts.every(o => o.length <= 12) ? 'options-grid two-col' : 'options-grid';
+        $('choicesArea').innerHTML = shuffledOpts.map((opt, idx) => `
+          <button class="opt-btn" type="button" data-opt="${encodeURIComponent(opt)}">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        $('choicesArea').querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleMCQSelect(btn, decodeURIComponent(btn.dataset.opt), q));
+        });
+      } else {
+        $('qTypeTag').textContent = '🚃 組句接車卡';
+        $('questionPrompt').textContent = q.prompt;
+        $('choicesArea').style.display = 'none';
+        $('builderArea').style.display = 'block';
+        renderBuilder(q, shuffle(q.words));
+      }
+    }
+
+    function handleMCQSelect(clickedBtn, chosen, q) {
+      if (session.answered) return;
+      session.answered = true;
+      const isCorrect = chosen === q.answer;
+      const blank = $('blankSlot');
+      if (blank) blank.textContent = q.answer;
+
+      $('choicesArea').querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const val = decodeURIComponent(btn.dataset.opt);
+        if (val === q.answer) btn.classList.add('correct');
+        else if (btn === clickedBtn && !isCorrect) btn.classList.add('wrong');
+      });
+
+      finalizeAnswer(isCorrect, q);
+    }
+
+    let currentBankWords = [];
+    function renderBuilder(q, shuffledWords) {
+      currentBankWords = shuffledWords;
+      session.builderPicked = [];
+      redrawBuilderUI();
+
+      $('clearBuilderBtn').onclick = () => {
+        if (session.answered) return;
+        session.builderPicked = [];
+        redrawBuilderUI();
+      };
+
+      $('checkBuilderBtn').onclick = () => {
+        if (session.answered) return;
+        if (session.builderPicked.length !== currentBankWords.length) {
+          sfxWrong();
+          alert('請將所有車卡都接上軌道先再檢查呀！');
+          return;
+        }
+        session.answered = true;
+        const built = session.builderPicked.map(i => currentBankWords[i]).join(' ');
+        const isCorrect = built.trim().toLowerCase() === q.answer.trim().toLowerCase();
+        finalizeAnswer(isCorrect, q);
+      };
+    }
+
+    function redrawBuilderUI() {
+      const track = $('builderTrack');
+      const bank = $('wordBank');
+
+      if (session.builderPicked.length === 0) {
+        track.innerHTML = '<span class="builder-placeholder">👇 順序撳下面嘅車卡組合成完整句子！</span>';
+      } else {
+        track.innerHTML = session.builderPicked.map((wordIdx, pos) => `
+          <button class="carriage-chip in-track" type="button" data-pos="${pos}">${currentBankWords[wordIdx]}</button>
+        `).join('');
+        track.querySelectorAll('.carriage-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            if (session.answered) return;
+            session.builderPicked.splice(Number(chip.dataset.pos), 1);
+            redrawBuilderUI();
+          });
+        });
+      }
+
+      bank.innerHTML = currentBankWords.map((w, idx) => `
+        <button class="carriage-chip ${session.builderPicked.includes(idx) ? 'used' : ''}" type="button" data-idx="${idx}">${w}</button>
+      `).join('');
+
+      bank.querySelectorAll('.carriage-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (session.answered) return;
+          const idx = Number(chip.dataset.idx);
+          if (!session.builderPicked.includes(idx)) {
+            session.builderPicked.push(idx);
+            playTone(620, 0, 0.07, 'sine', 0.08);
+            redrawBuilderUI();
+          }
+        });
+      });
+    }
+
+    function finalizeAnswer(isCorrect, q) {
+      if (isCorrect) {
+        session.correctCount++;
+        state.coins += 10;
+        // Remove from mistakes if mastered
+        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        sfxCorrect();
+      } else {
+        if (!state.mistakes.includes(q.id)) {
+          state.mistakes.push(q.id);
+        }
+        sfxWrong();
+      }
+      saveState();
+      updateHeaderAndStage();
+
+      const fb = $('feedbackBox');
+      fb.className = `feedback-box show ${isCorrect ? 'ok' : 'err'}`;
+      $('feedbackHead').textContent = isCorrect ? '🎉 答啱喇！新幹線加速前進！(+10 🪙)' : '💡 差少少！一齊睇吓文法小貼士：';
+      $('feedbackAns').textContent = `完整句子：${q.speak || q.answer}`;
+      $('feedbackTip').textContent = q.tip;
+      $('nextQuestionBtn').textContent = (session.index === session.questions.length - 1) ? '抵達車站睇成績 🏁' : '下一題 ➜';
+
+      // Auto-read English sentence on correct answer for reinforcement (gentle)
+      if (isCorrect && state.soundOn) {
+        setTimeout(() => speakEnglish(q.speak || q.answer), 280);
+      }
+    }
+
+    $('nextQuestionBtn').addEventListener('click', () => {
+      session.index++;
+      if (session.index >= session.questions.length) {
+        showResults();
+      } else {
+        renderCurrentQuestion();
+      }
+    });
+
+    function showResults() {
+      const total = session.questions.length;
+      const pct = Math.round((session.correctCount / total) * 100);
+      const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+      const bonusCoins = stars * 20;
+      state.coins += bonusCoins;
+
+      if (session.mode === 'station') {
+        const prev = state.stationStars[session.station.id] || 0;
+        if (stars > prev) state.stationStars[session.station.id] = stars;
+        if (pct >= 60 && !state.stamps.includes(session.station.id)) {
+          state.stamps.push(session.station.id);
+        }
+      }
+      saveState();
+      updateHeaderAndStage();
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $('view-result').classList.add('active');
+      setTrainPosition(72, `🏁 抵達 ${session.station.name}！`, false);
+
+      $('resultStampEmoji').textContent = session.station.emoji;
+      $('resultStampLbl').textContent = session.station.jp;
+      $('resultTitle').textContent = pct >= 80 ? '🚄 太厲害喇！極速過關！' : pct >= 60 ? '👏 順利抵達車站！' : '💪 繼續加油，再挑戰一次！';
+      $('resultSubtitle').textContent = `${session.station.name}：答對 ${session.correctCount} / ${total} 題`;
+      $('resAccuracy').textContent = pct + '%';
+      $('resStars').textContent = stars > 0 ? '⭐'.repeat(stars) : '💪';
+      $('resCoins').textContent = `+${session.correctCount * 10 + bonusCoins}`;
+
+      // Build WhatsApp Share Link
+      const shareText = `🚄 我啱啱玩完《新幹線小三英文文法特快車》！\n🚉 車站：${session.station.name}\n🎯 成績：${session.correctCount}/${total} 題（${pct}%）${stars > 0 ? ' ' + '⭐'.repeat(stars) : ''}\n💮 已收集 ${state.stamps.length}/${STATIONS.length} 個日本車站印章！\n👇 一齊撳入嚟挑戰 HK P3 英文文法：\n${window.location.href}`;
+      $('whatsappShareBtn').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+      if (pct >= 60) {
+        sfxVictory();
+        launchConfetti();
+      }
+    }
+
+    /* ==========================================================
+       8. EVENT BINDINGS & INIT
+    ========================================================== */
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('soundToggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateHeaderAndStage();
+      if (state.soundOn) sfxCorrect();
+    });
+
+    $('startExpressBtn').addEventListener('click', startExpressChallenge);
+    $('practiceMistakesBtn').addEventListener('click', startMistakesQuiz);
+
+    $('exitQuizBtn').addEventListener('click', () => switchTab('map'));
+    $('backToMapBtn').addEventListener('click', () => switchTab('map'));
+    $('replayStationBtn').addEventListener('click', () => {
+      if (session.mode === 'station') startStationQuiz(session.station.id);
+      else if (session.mode === 'express') startExpressChallenge();
+      else startMistakesQuiz();
+    });
+
+    // Init
+    updateHeaderAndStage();
+    switchTab('map');
+  </script>
+</body>
+</html>
